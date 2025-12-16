@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المعرفة | مكتبة متكاملة للقراء</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+         :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #dbab4a;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* رأس الصفحة */
+        
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+        
+        .logo span {
+            color: var(--accent-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-right: 25px;
+        }
+        
+        nav ul li:last-child {
+            margin-right: 0;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active {
+            color: var(--primary-color);
+        }
+        
+        nav ul li a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .search-box {
+            position: relative;
+        }
+        
+        .search-box input {
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            width: 200px;
+            font-size: 0.9rem;
+            transition: width 0.3s;
+        }
+        
+        .search-box input:focus {
+            width: 250px;
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+        
+        .user-actions a {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            margin-right: 10px;
+            transition: color 0.3s;
+        }
+        
+        .user-actions a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        /* قسم البطل */
+        
+        .hero {
+            background: linear-gradient(rgba(74, 111, 165, 0.85), rgba(22, 96, 136, 0.9)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .hero-content h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--accent-color);
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--accent-color);
+        }
+        /* قسم الميزات */
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+        }
+        
+        .features {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--primary-color);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        /* قسم الكتب */
+        
+        .books {
+            padding: 80px 0;
+        }
+        
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .book-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .book-img {
+            height: 280px;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .book-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .book-card:hover .book-img img {
+            transform: scale(1.05);
+        }
+        
+        .book-info {
+            padding: 20px;
+        }
+        
+        .book-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--secondary-color);
+            height: 50px;
+            overflow: hidden;
+        }
+        
+        .book-info .author {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .book-info .category {
+            display: inline-block;
+            background-color: #e9f2fa;
+            color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .book-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price {
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .btn-borrow {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-borrow:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .view-all {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .view-all a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            transition: color 0.3s;
+        }
+        
+        .view-all a:hover {
+            color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        /* قسم الفعاليات */
+        
+        .events {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .event-card {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .event-date {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-date .day {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+        
+        .event-date .month {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .event-content {
+            padding: 25px;
+            flex-grow: 1;
+        }
+        
+        .event-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .event-content .time {
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .event-content p {
+            color: var(--gray-color);
+            margin-bottom: 20px;
+        }
+        
+        .btn-event {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-event:hover {
+            background-color: #c8973e;
+        }
+        /* تذييل الصفحة */
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .footer-col p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links li a:hover {
+            color: var(--accent-color);
+            padding-right: 5px;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info li i {
+            color: var(--accent-color);
+            margin-left: 10px;
+            margin-top: 5px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        /* تصميم متجاوب */
+        
+        @media (max-width: 992px) {
+            .hero-content h2 {
+                font-size: 2.5rem;
+            }
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-wrap: wrap;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            nav {
+                width: 100%;
+                order: 3;
+                margin-top: 20px;
+                display: none;
+            }
+            nav.active {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            nav ul li {
+                margin-right: 0;
+                margin-bottom: 15px;
+                width: 100%;
+            }
+            nav ul li a {
+                display: block;
+                padding: 10px 0;
+                border-bottom: 1px solid #eee;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            .search-box input {
+                width: 180px;
+            }
+            .search-box input:focus {
+                width: 200px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            .hero-content h2 {
+                font-size: 1.8rem;
+            }
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            .features,
+            .books,
+            .events {
+                padding: 60px 0;
+            }
+            .features-grid,
+            .books-grid,
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>مكتبة<span>المعرفة</span></h1>
+                </div>
+
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <nav id="main-nav">
+                    <ul>
+                        <li><a href="#" class="active">الرئيسية</a></li>
+                        <li><a href="#">الكتب</a></li>
+                        <li><a href="#">الفعاليات</a></li>
+                        <li><a href="#">خدماتنا</a></li>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="ابحث عن كتاب...">
+                    </div>
+                    <div class="user-actions">
+                        <a href="#"><i class="fas fa-user"></i></a>
+                        <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البطل -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>رحلتك إلى عالم المعرفة تبدأ من هنا</h2>
+                <p>مكتبة المعرفة توفر لك آلاف الكتب في مختلف المجالات، مع مساحات قراءة مريحة وفعاليات ثقافية متنوعة. انضم إلى مجتمعنا من القراء واستمتع بتجربة قراءة فريدة.</p>
+                <a href="#" class="cta-button">استعرض الكتب</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الميزات -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>مميزات مكتبتنا</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-book-reader"></i>
+                    <h3>مجموعة كتب واسعة</h3>
+                    <p>نوفر لك أكثر من 50,000 كتاب في مختلف المجالات العلمية والأدبية والثقافية، مع تحديث مستمر للمكتبة بإصدارات جديدة.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h3>فعاليات ثقافية</h3>
+                    <p>نظم مكتبتنا فعاليات ثقافية أسبوعية مثل ندوات مع المؤلفين وورش عمل وجلسات قراءة جماعية ومناقشة الكتب.</p>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>مجتمع قراء</h3>
+                    <p>انضم إلى مجتمعنا من القراء والمهتمين بالمعرفة، وشارك في النقاشات وتبادل الآراء حول الكتب والمواضيع الثقافية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الكتب المميزة -->
+    <section class="books">
+        <div class="container">
+            <div class="section-title">
+                <h2>أحدث الإصدارات</h2>
+            </div>
+
+            <div class="books-grid">
+                <!-- كتاب 1 -->
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="كتاب العادات الذرية">
+                    </div>
+                    <div class="book-info">
+                        <h3>العادات الذرية: تغييرات صغيرة تعطي نتائج مذهلة</h3>
+                        <div class="author">جيمس كلير</div>
+                        <div class="category">تنمية بشرية</div>
+                        <div class="book-footer">
+                            <div class="price">$15.99</div>
+                            <button class="btn-borrow">استعارة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كتاب 2 -->
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w-600&q=80" alt="كتاب التفكير السريع والبطيء">
+                    </div>
+                    <div class="book-info">
+                        <h3>التفكير السريع والبطيء: كيف تتخذ القرارات</h3>
+                        <div class="author">دانيال كانيمان</div>
+                        <div class="category">علم النفس</div>
+                        <div class="book-footer">
+                            <div class="price">$18.50</div>
+                            <button class="btn-borrow">استعارة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كتاب 3 -->
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="كتاب السيدة دالاوي">
+                    </div>
+                    <div class="book-info">
+                        <h3>السيدة دالاوي: رواية أدبية كلاسيكية</h3>
+                        <div class="author">فرجينيا وولف</div>
+                        <div class="category">أدب عالمي</div>
+                        <div class="book-footer">
+                            <div class="price">$12.75</div>
+                            <button class="btn-borrow">استعارة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- كتاب 4 -->
+                <div class="book-card">
+                    <div class="book-img">
+                        <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="كتاب تاريخ الفلسفة">
+                    </div>
+                    <div class="book-info">
+                        <h3>تاريخ الفلسفة الغربية: من اليونان إلى العصر الحديث</h3>
+                        <div class="author">برتراند راسل</div>
+                        <div class="category">فلسفة</div>
+                        <div class="book-footer">
+                            <div class="price">$22.00</div>
+                            <button class="btn-borrow">استعارة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-all">
+                <a href="#">عرض جميع الكتب <i class="fas fa-arrow-left"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفعاليات -->
+    <section class="events">
+        <div class="container">
+            <div class="section-title">
+                <h2>فعاليات المكتبة</h2>
+            </div>
+
+            <div class="events-grid">
+                <!-- فعالية 1 -->
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">يونيو</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>ندوة مع المؤلفة منى الشمري</h3>
+                        <span class="time">5:00 مساءً - 7:00 مساءً</span>
+                        <p>حوار مفتوح مع المؤلفة منى الشمري حول روايتها الجديدة "أصوات المدينة" وتجربتها في الكتابة الأدبية.</p>
+                        <a href="#" class="btn-event">سجل حضورك</a>
+                    </div>
+                </div>
+
+                <!-- فعالية 2 -->
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">22</span>
+                        <span class="month">يونيو</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>ورشة كتابة إبداعية للمبتدئين</h3>
+                        <span class="time">4:00 مساءً - 6:00 مساءً</span>
+                        <p>ورشة عملية تهدف إلى تنمية مهارات الكتابة الإبداعية وتطوير الأسلوب الأدبي للمشاركين.</p>
+                        <a href="#" class="btn-event">سجل حضورك</a>
+                    </div>
+                </div>
+
+                <!-- فعالية 3 -->
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="day">29</span>
+                        <span class="month">يونيو</span>
+                    </div>
+                    <div class="event-content">
+                        <h3>جلسة قراءة جماعية ونقاش</h3>
+                        <span class="time">6:00 مساءً - 8:00 مساءً</span>
+                        <p>جلسة لقراءة فصول من رواية "الطريق إلى الحرية" ومناقشة أفكارها ورسائلها الإنسانية.</p>
+                        <a href="#" class="btn-event">سجل حضورك</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>مكتبة المعرفة</h3>
+                    <p>مكتبتنا تهدف إلى نشر المعرفة والثقافة في المجتمع من خلال توفير مجموعة واسعة من الكتب والمراجع وتنظيم الفعاليات الثقافية التي تجمع القراء والمهتمين.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">الكتب</a></li>
+                        <li><a href="#">الفعاليات</a></li>
+                        <li><a href="#">خدماتنا</a></li>
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>ساعات العمل</h3>
+                    <ul class="footer-links">
+                        <li>السبت - الأربعاء: 9 صباحاً - 9 مساءً</li>
+                        <li>الخميس: 9 صباحاً - 6 مساءً</li>
+                        <li>الجمعة: 2 ظهراً - 9 مساءً</li>
+                        <li>العطل الرسمية: حسب الإعلان</li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>اتصل بنا</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>شارع الكتاب، حي الثقافة، الرياض، المملكة العربية السعودية</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+966 11 123 4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@almaktaba.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2023 مكتبة المعرفة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // تنشيط القائمة المتنقلة على الهواتف
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        // تغيير لون رابط التنقل النشط
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('nav ul li a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+
+                // إغلاق القائمة المتنقلة على الهواتف بعد النقر
+                if (window.innerWidth <= 768) {
+                    document.getElementById('main-nav').classList.remove('active');
+                }
+            });
+        });
+
+        // محاكاة إضافة كتاب إلى سلة التسوق
+        document.querySelectorAll('.btn-borrow').forEach(button => {
+            button.addEventListener('click', function() {
+                const bookTitle = this.closest('.book-card').querySelector('h3').textContent;
+                alert(`تمت إضافة "${bookTitle}" إلى سلة الاستعارة الخاصة بك`);
+            });
+        });
+    </script>
+</body>
+
+</html>
